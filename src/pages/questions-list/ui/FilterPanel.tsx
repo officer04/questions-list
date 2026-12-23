@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { PublicQuestionDto } from '../../../entities/question'
+import { useGetSpecializationsQuery } from '../../../entities/specialization'
+import { useGetSkillsQuery } from '../../../entities/skill'
 import type { QuestionFilters } from '../model/use-question-filters'
 import styles from './FilterPanel.module.scss'
 import { FilterOptionsSkeleton } from './QuestionsSkeleton'
@@ -64,34 +65,9 @@ function OptionGroup({
     </>
   )
 }
-export function FilterPanel({
-  filters,
-  questions,
-  isLoading,
-}: {
-  filters: QuestionFilters
-  questions: PublicQuestionDto[]
-  isLoading: boolean
-}) {
-  const skills = [
-    ...new Map(
-      questions.flatMap((question) =>
-        question.questionSkills.map(
-          (skill) => [skill.id, { id: skill.id, title: skill.title }] as const,
-        ),
-      ),
-    ).values(),
-  ]
-  const specializations = [
-    ...new Map(
-      questions.flatMap((question) =>
-        question.questionSpecializations.map(
-          (specialization) =>
-            [specialization.id, { id: specialization.id, title: specialization.title }] as const,
-        ),
-      ),
-    ).values(),
-  ]
+export function FilterPanel({ filters }: { filters: QuestionFilters }) {
+  const specializations = useGetSpecializationsQuery()
+  const skills = useGetSkillsQuery()
   const toggle = (key: string, values: number[], value: number) =>
     filters.update(
       key,
@@ -100,12 +76,26 @@ export function FilterPanel({
   return (
     <aside className={styles.filterPanel} aria-label="Фильтры вопросов">
       <SearchField key={filters.title} title={filters.title} update={filters.update} />
-      {isLoading && <FilterOptionsSkeleton />}
-      {!isLoading && (
+      {(specializations.isLoading || skills.isLoading) && <FilterOptionsSkeleton />}
+      {(specializations.isError || skills.isError) && (
+        <p role="alert">
+          Не удалось загрузить фильтры.{' '}
+          <button
+            type="button"
+            onClick={() => {
+              if (specializations.isError) specializations.refetch()
+              if (skills.isError) skills.refetch()
+            }}
+          >
+            Повторить
+          </button>
+        </p>
+      )}
+      {specializations.isSuccess && skills.isSuccess && (
         <>
           <FilterSection title="Специализация">
             <OptionGroup
-              options={specializations}
+              options={specializations.currentData ?? []}
               selected={filters.specializationId ? [filters.specializationId] : []}
               onSelect={(id) =>
                 filters.update(
@@ -117,7 +107,7 @@ export function FilterPanel({
           </FilterSection>
           <FilterSection title="Навыки">
             <OptionGroup
-              options={skills}
+              options={skills.currentData ?? []}
               selected={filters.skills.map(Number)}
               onSelect={(id) => toggle('skills', filters.skills.map(Number), id)}
             />

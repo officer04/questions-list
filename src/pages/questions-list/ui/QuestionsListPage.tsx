@@ -6,9 +6,7 @@ import { QuestionListSkeleton } from './QuestionsSkeleton'
 import styles from './QuestionsListPage.module.scss'
 export default function QuestionsListPage() {
   const filters = useQuestionFilters()
-  const { currentData, data, isFetching, isError, refetch } = useGetPublicQuestionsQuery(
-    filters.query,
-  )
+  const { currentData, isFetching, isError, refetch } = useGetPublicQuestionsQuery(filters.query)
   const totalPages = currentData ? Math.max(1, Math.ceil(currentData.total / currentData.limit)) : 1
   return (
     <div className={styles.questionsPage}>
@@ -59,11 +57,7 @@ export default function QuestionsListPage() {
             </>
           )}
         </section>
-        <FilterPanel
-          filters={filters}
-          questions={data?.data ?? []}
-          isLoading={!data && isFetching}
-        />
+        <FilterPanel filters={filters} />
       </main>
     </div>
   )
