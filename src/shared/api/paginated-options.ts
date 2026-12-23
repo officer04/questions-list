@@ -1,14 +1,4 @@
-export interface ApiOption {
-  id: number
-  title: string
-}
-
-export interface PaginatedOptionsResponse {
-  total: number
-  page: number
-  limit: number
-  data: ApiOption[]
-}
+import type { PaginatedOptionsResponse } from './types'
 
 export function isPaginatedOptionsResponse(value: unknown): value is PaginatedOptionsResponse {
   if (!value || typeof value !== 'object') return false

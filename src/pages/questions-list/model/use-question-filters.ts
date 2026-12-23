@@ -1,0 +1,66 @@
+import { useSearchParams } from 'react-router-dom'
+export function positiveInteger(value: string | null, fallback: number) {
+  const n = Number(value)
+  return Number.isSafeInteger(n) && n > 0 ? n : fallback
+}
+export function numericList(value: string | null, max = Number.MAX_SAFE_INTEGER) {
+  return [
+    ...new Set(
+      (value ?? '')
+        .split(',')
+        .filter((v) => /^\d+$/.test(v))
+        .map(Number)
+        .filter((n) => n > 0 && n <= max),
+    ),
+  ]
+}
+export function useQuestionFilters() {
+  const [params, setParams] = useSearchParams()
+  const page = positiveInteger(params.get('page'), 1)
+  const title = params.get('title') ?? ''
+  const skills = numericList(params.get('skills')).map(String)
+  const complexity = numericList(params.get('complexity'), 10)
+  const rate = numericList(params.get('rate'), 5)
+  const specializationId = params.has('specializationId')
+    ? positiveInteger(params.get('specializationId'), 0) || undefined
+    : undefined
+  function update(key: string, value: string, replace = false) {
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        if (value) next.set(key, value)
+        else next.delete(key)
+        if (key !== 'page') next.delete('page')
+        return next
+      },
+      { replace },
+    )
+  }
+  function reset() {
+    setParams((previous) => {
+      const next = new URLSearchParams(previous)
+      for (const key of ['title', 'skills', 'complexity', 'rate', 'specializationId', 'page'])
+        next.delete(key)
+      return next
+    })
+  }
+  return {
+    page,
+    title,
+    skills,
+    complexity,
+    rate,
+    specializationId,
+    update,
+    reset,
+    query: {
+      page,
+      limit: 10,
+      title: title || undefined,
+      skills: skills.length ? skills : undefined,
+      complexity: complexity.length ? complexity : undefined,
+      rate: rate.length ? rate : undefined,
+      specializationId,
+    },
+  }
+}

@@ -1,12 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonProps } from './types'
 import styles from './Button.module.scss'
-
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
-
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: ButtonVariant
-  children: ReactNode
-}
 
 export function Button({
   className,

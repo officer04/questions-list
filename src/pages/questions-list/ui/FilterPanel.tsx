@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
 import { useGetSpecializationsQuery } from '../../../entities/specialization'
 import { useGetSkillsQuery } from '../../../entities/skill'
-import type { QuestionFilters } from '../model/use-question-filters'
+import type {
+  FilterPanelProps,
+  FilterSectionProps,
+  OptionGroupProps,
+  SearchFieldProps,
+} from './types'
 import { Button } from '../../../shared/ui/button'
 import { Input } from '../../../shared/ui/input'
 import styles from './FilterPanel.module.scss'
 import { FilterOptionsSkeleton } from './QuestionsSkeleton'
-function SearchField({ title, update }: Pick<QuestionFilters, 'title' | 'update'>) {
+function SearchField({ title, update }: SearchFieldProps) {
   const [draft, setDraft] = useState(title)
   useEffect(() => {
     if (draft.trim() === title) return
@@ -24,7 +28,7 @@ function SearchField({ title, update }: Pick<QuestionFilters, 'title' | 'update'
     />
   )
 }
-function FilterSection({ title, children }: { title: string; children: ReactNode }) {
+function FilterSection({ title, children }: FilterSectionProps) {
   return (
     <section className={styles.filterSection}>
       <h3>{title}</h3>
@@ -32,15 +36,7 @@ function FilterSection({ title, children }: { title: string; children: ReactNode
     </section>
   )
 }
-function OptionGroup({
-  options,
-  selected,
-  onSelect,
-}: {
-  options: { id: number; title: string }[]
-  selected: number[]
-  onSelect: (id: number) => void
-}) {
+function OptionGroup({ options, selected, onSelect }: OptionGroupProps) {
   const [expanded, setExpanded] = useState(false)
   return (
     <>
@@ -65,7 +61,7 @@ function OptionGroup({
     </>
   )
 }
-export function FilterPanel({ filters }: { filters: QuestionFilters }) {
+export function FilterPanel({ filters }: FilterPanelProps) {
   const specializations = useGetSpecializationsQuery()
   const skills = useGetSkillsQuery()
   const toggle = (key: string, values: number[], value: number) =>

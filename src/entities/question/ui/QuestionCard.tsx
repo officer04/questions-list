@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import type { PublicQuestionDto } from '../api/types'
+import type { QuestionCardProps } from './types'
 import { toPlainText } from '../lib/toPlainText'
 import styles from './QuestionCard.module.scss'
-export function QuestionCard({ question }: { question: PublicQuestionDto }) {
+export function QuestionCard({ question }: QuestionCardProps) {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   return (

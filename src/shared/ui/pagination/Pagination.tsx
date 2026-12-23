@@ -1,12 +1,6 @@
+import type { PaginationProps } from './types'
 import styles from './Pagination.module.scss'
 import { Button } from '../button'
-
-export type PaginationProps = {
-  page: number
-  totalPages: number
-  onChange: (page: number) => void
-  'aria-label'?: string
-}
 
 export function Pagination({
   page,

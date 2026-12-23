@@ -1,0 +1,19 @@
+import type { ReactNode } from 'react'
+import type { QuestionFilters } from '../model/types'
+
+export type SearchFieldProps = Pick<QuestionFilters, 'title' | 'update'>
+
+export interface FilterSectionProps {
+  title: string
+  children: ReactNode
+}
+
+export interface OptionGroupProps {
+  options: { id: number; title: string }[]
+  selected: number[]
+  onSelect: (id: number) => void
+}
+
+export interface FilterPanelProps {
+  filters: QuestionFilters
+}
