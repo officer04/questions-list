@@ -1,9 +1,9 @@
 import { useId, useState } from 'react'
-import { Button } from '../../../shared/ui/button'
-import { Skeleton } from '../../../shared/ui/skeleton'
-import { toPlainText } from '../lib/toPlainText'
+import { Button } from '../../../../shared/ui/button'
+import { Skeleton } from '../../../../shared/ui/skeleton'
+import { toPlainText } from '../../lib/toPlainText'
 import type { QuestionAnswersProps } from './types'
-import surfaceStyles from './QuestionSurface.module.scss'
+import surfaceStyles from '../QuestionSurface.module.scss'
 import styles from './QuestionAnswers.module.scss'
 
 export function QuestionAnswers({ question }: QuestionAnswersProps) {

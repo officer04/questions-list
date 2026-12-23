@@ -1,8 +1,8 @@
 import { useId } from 'react'
-import { Skeleton } from '../../../shared/ui/skeleton'
-import { toPlainText } from '../lib/toPlainText'
+import { Skeleton } from '../../../../shared/ui/skeleton'
+import { toPlainText } from '../../lib/toPlainText'
 import type { QuestionOverviewProps } from './types'
-import surfaceStyles from './QuestionSurface.module.scss'
+import surfaceStyles from '../QuestionSurface.module.scss'
 import styles from './QuestionOverview.module.scss'
 
 export function QuestionOverview({ question }: QuestionOverviewProps) {

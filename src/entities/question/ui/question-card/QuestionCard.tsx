@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { QuestionCardProps } from './types'
-import { toPlainText } from '../lib/toPlainText'
+import { toPlainText } from '../../lib/toPlainText'
 import styles from './QuestionCard.module.scss'
-import { QuestionMetrics } from './QuestionMetrics'
+import { QuestionMetrics } from '../question-metrics/QuestionMetrics'
 export function QuestionCard({ question }: QuestionCardProps) {
   const [open, setOpen] = useState(false)
   const location = useLocation()

@@ -1,6 +1,6 @@
-import { Skeleton } from '../../../shared/ui/skeleton'
+import { Skeleton } from '../../../../shared/ui/skeleton'
 import type { QuestionAuthorProps } from './types'
-import surfaceStyles from './QuestionSurface.module.scss'
+import surfaceStyles from '../QuestionSurface.module.scss'
 import styles from './QuestionAuthor.module.scss'
 
 export function QuestionAuthor({ username }: QuestionAuthorProps) {

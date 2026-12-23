@@ -1,7 +1,7 @@
-import { Skeleton } from '../../../shared/ui/skeleton'
-import { QuestionMetrics } from './QuestionMetrics'
+import { Skeleton } from '../../../../shared/ui/skeleton'
+import { QuestionMetrics } from '../question-metrics/QuestionMetrics'
 import type { QuestionInfoProps } from './types'
-import surfaceStyles from './QuestionSurface.module.scss'
+import surfaceStyles from '../QuestionSurface.module.scss'
 import styles from './QuestionInfo.module.scss'
 
 export function QuestionInfo({ question }: QuestionInfoProps) {
