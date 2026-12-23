@@ -2,8 +2,8 @@
   min-width: 0;
   overflow: hidden;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 10px rgb(106 99 118 / 10%);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
 }
 .questionToggle {
   width: 100%;
@@ -26,18 +26,12 @@
 .questionTitle {
   min-width: 0;
   flex: 1;
-  color: #191919;
+  color: var(--color-text);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
   overflow-wrap: anywhere;
-}
-.chevron {
-  width: 14px;
-  height: 14px;
-  color: #681fff;
-  flex: 0 0 auto;
 }
 .questionContent {
   padding: 0 24px 24px;
@@ -63,76 +57,25 @@
 .metaLabel b {
   padding: 2px 4px;
   border-radius: 3px;
-  color: #fff;
+  color: var(--color-white);
   background: #6c1eff;
   font-weight: 600;
 }
-.moreButton {
-  margin-left: auto;
-  border: 0;
-  background: transparent;
-  color: #8c8992;
-  line-height: 1;
-}
-.codeWindow {
-  height: 177px;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #13243d;
-  border-radius: 8px;
-  color: #d2e1eb;
-  background: #001426;
-}
-.windowDots {
-  position: absolute;
-  top: 7px;
-  left: 10px;
-  display: flex;
-  gap: 4px;
-}
-.windowDots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ff5f57;
-}
-.windowDots i:nth-child(2) {
-  background: #ffbd2e;
-}
-.windowDots i:nth-child(3) {
-  background: #28c840;
-}
-.codeWindow pre {
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-  padding: 20px 13px 10px;
-  white-space: pre-wrap;
-}
-.codeWindow code {
-  color: #c8d5e0;
-  font-family: 'Cascadia Code', Consolas, monospace;
-  line-height: 1.45;
-}
 .answerText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 24px 0 0;
   color: #36333b;
   font-size: 16px;
   line-height: 1.45;
 }
-@media (max-width: 720px) {
-  .codeWindow {
-    height: 160px;
-  }
-}
-
 .expand {
   width: 24px;
   height: 24px;
   flex: 0 0 24px;
   border: 0;
   background: transparent;
-  color: #671fff;
+  color: var(--color-accent);
   padding: 0;
   cursor: pointer;
 }
@@ -150,16 +93,12 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.answerText {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 .questionTitle:hover {
-  color: #671fff;
+  color: var(--color-accent);
 }
 .questionTitle:focus-visible,
 .expand:focus-visible {
-  outline: 2px solid #7327ff;
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 @media (max-width: 720px) {

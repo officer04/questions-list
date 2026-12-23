@@ -16,7 +16,7 @@
     color 120ms ease;
 }
 .button:focus-visible {
-  outline: 2px solid #7327ff;
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 .button:disabled {
@@ -24,19 +24,19 @@
   cursor: not-allowed;
 }
 :where(.primary) {
-  color: #fff;
-  background: #671fff;
+  color: var(--color-white);
+  background: var(--color-accent);
 }
 .primary:hover:not(:disabled) {
   background: #5414dc;
 }
 :where(.secondary) {
   border-color: #bababa;
-  color: #191919;
-  background: #fff;
+  color: var(--color-text);
+  background: var(--color-white);
 }
 .secondary:hover:not(:disabled) {
-  border-color: #7327ff;
+  border-color: var(--color-focus);
 }
 :where(.ghost) {
   padding-inline: 0;

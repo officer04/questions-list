@@ -23,8 +23,8 @@
   padding: 6px 12px;
   border: 1px solid #bababa;
   border-radius: 12px;
-  background: #fff;
-  color: #191919;
+  background: var(--color-white);
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
@@ -33,7 +33,7 @@
   cursor: pointer;
 }
 .filterChip.isSelected {
-  border-color: #7327ff;
+  border-color: var(--color-focus);
   color: #4f10d7;
 }
 .showMore {
@@ -49,56 +49,6 @@
   cursor: pointer;
 }
 
-.skillChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.figmaGlyph {
-  width: 12px;
-  height: 15px;
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(3, 1fr);
-}
-.figmaGlyph i {
-  width: 6px;
-  height: 5px;
-  background: #f24e1e;
-  border-radius: 4px 0 0 4px;
-}
-.figmaGlyph i:nth-child(2) {
-  background: #ff7262;
-  border-radius: 0 4px 4px 0;
-}
-.figmaGlyph i:nth-child(3) {
-  background: #a259ff;
-}
-.figmaGlyph i:nth-child(4) {
-  background: #1abcfe;
-  border-radius: 0 4px 4px 0;
-}
-.figmaGlyph i:nth-child(5) {
-  background: #0acf83;
-  border-radius: 4px 0 4px 4px;
-}
-.skillGlyph {
-  width: 13px;
-  height: 13px;
-  display: inline-grid;
-  place-items: center;
-  border: 1px solid #a7a3ad;
-  color: #68636e;
-  line-height: 1;
-}
-.compactChip {
-  min-width: 35px;
-  padding-inline: 6px;
-}
-.ratingChip {
-  min-width: 23px;
-  padding-inline: 0;
-}
 @media (max-width: 720px) {
   .filterChip {
     min-height: 38px;

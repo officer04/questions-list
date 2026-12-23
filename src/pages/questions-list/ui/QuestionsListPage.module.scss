@@ -18,14 +18,14 @@
   min-width: 0;
   padding: 24px 20px 40px;
   border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 4px 10px rgb(106 99 118 / 10%);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
 }
 .questionsPanel h1 {
   margin: 0 0 24px;
   padding: 0 10px 16px 0;
-  border-bottom: 0.5px solid #e8e8e8;
-  color: #191919;
+  border-bottom: 0.5px solid var(--color-border);
+  color: var(--color-text);
   font-size: 24px;
   line-height: 1.2;
   font-weight: 500;

@@ -1,3 +1,5 @@
+@use '../../shared/styles/tokens';
+
 :root {
   font-family: 'Manrope', Arial, sans-serif;
   font-size: 16px;
@@ -57,6 +59,6 @@ button:disabled {
   opacity: 0.45;
 }
 :focus-visible {
-  outline: 2px solid #7327ff;
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }

@@ -23,12 +23,10 @@
   cursor: pointer;
 }
 .pageNumber.isCurrent {
-  color: #fff;
-  background: #671fff;
+  color: var(--color-white);
+  background: var(--color-accent);
 }
 .pageArrow {
-  width: 28px;
-  height: 28px;
   border: 1px solid #7934ff;
   border-radius: 50%;
   color: #641cff;
@@ -40,9 +38,6 @@
 }
 .pageNumber:focus-visible,
 .pageArrow:focus-visible {
-  outline: 2px solid #7327ff;
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-}
-.paginationGap {
-  color: #817c87;
 }
