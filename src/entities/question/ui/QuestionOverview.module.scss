@@ -1,0 +1,46 @@
+.overview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 113px;
+}
+.imageWrap {
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #eeedf0;
+  color: #6925ee;
+  font-weight: 700;
+}
+.content {
+  width: 230px;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.imageWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.overview h1 {
+  margin: 0 0 6px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.overview p {
+  margin: 0;
+  color: #66616a;
+  line-height: 1.45;
+}
+@media (max-width: 700px) {
+  .imageWrap {
+    width: 72px;
+    height: 72px;
+    flex-basis: 72px;
+  }
+}

@@ -1,0 +1,36 @@
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.metrics span {
+  padding: 4px;
+  background: #f6f6f8;
+}
+.metrics b {
+  margin-left: 3px;
+  padding: 2px 4px;
+  color: var(--color-white);
+  background: #6823ef;
+  border-radius: 3px;
+}
+.compact {
+  gap: 24px;
+}
+.compact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #f6f6f7;
+  color: #3c3942;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.compact b {
+  margin-left: 0;
+  background: #6c1eff;
+  font-weight: 600;
+}

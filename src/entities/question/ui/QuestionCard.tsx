@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import type { QuestionCardProps } from './types'
 import { toPlainText } from '../lib/toPlainText'
 import styles from './QuestionCard.module.scss'
+import { QuestionMetrics } from './QuestionMetrics'
 export function QuestionCard({ question }: QuestionCardProps) {
   const [open, setOpen] = useState(false)
   const location = useLocation()
@@ -25,14 +26,12 @@ export function QuestionCard({ question }: QuestionCardProps) {
       </div>
       {open && (
         <div id={'answer-' + question.id} className={styles.questionContent}>
-          <div className={styles.questionMeta}>
-            <span className={styles.metaLabel}>
-              Рейтинг: <b>{question.rate}</b>
-            </span>
-            <span className={styles.metaLabel}>
-              Сложность: <b>{question.complexity}</b>
-            </span>
-          </div>
+          <QuestionMetrics
+            className={styles.questionMeta}
+            rate={question.rate}
+            complexity={question.complexity}
+            variant="compact"
+          />
           {question.code && <pre className={styles.code}>{toPlainText(question.code)}</pre>}
           <p className={styles.answerText}>
             {toPlainText(question.shortAnswer || question.description || 'Ответ пока не добавлен.')}

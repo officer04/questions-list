@@ -1,0 +1,25 @@
+.authorCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #9d69ff;
+  box-shadow: none;
+}
+.avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-white);
+  background: #6823ef;
+  font-weight: 600;
+}
+.authorCard strong {
+  font-weight: 500;
+}
+.authorCard p {
+  margin: 3px 0 0;
+  color: #77717b;
+}
