@@ -9,7 +9,6 @@
   display: inline-block;
   margin-bottom: 12px;
   color: #6823ef;
-  font-size: 12px;
   text-decoration: none;
 }
 
@@ -49,7 +48,6 @@
   overflow: hidden;
   background: #eeedf0;
   color: #6925ee;
-  font-size: 45px;
   font-weight: 700;
 }
 .imageWrap img {
@@ -59,14 +57,12 @@
 }
 .hero h1 {
   margin: 0 0 6px;
-  font-size: 16px;
   line-height: 1.25;
   font-weight: 500;
 }
 .hero p {
   margin: 0;
   color: #66616a;
-  font-size: 11px;
   line-height: 1.45;
 }
 .adjacent {
@@ -75,7 +71,6 @@
   align-items: center;
   justify-content: center;
   gap: 26px;
-  font-size: 11px;
 }
 .adjacent a {
   color: #26222b;
@@ -86,14 +81,12 @@
 }
 .answerCard h2 {
   margin: 0 0 12px;
-  font-size: 14px;
   font-weight: 500;
 }
 .answerCard p {
   margin: 0;
   white-space: pre-line;
   overflow-wrap: anywhere;
-  font-size: 11px;
   line-height: 1.52;
 }
 .code {
@@ -103,7 +96,6 @@
   color: #d2e1eb;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 11px;
 }
 .clampedAnswer {
   max-height: 330px;
@@ -120,12 +112,10 @@
   color: #6823ef;
   background: none;
   cursor: pointer;
-  font-size: 11px;
 }
 .infoCard h2 {
   margin: 0 0 8px;
   color: #77717b;
-  font-size: 11px;
   font-weight: 400;
 }
 .infoCard h2:not(:first-child) {
@@ -142,7 +132,6 @@
 .badges span {
   padding: 4px;
   background: #f6f6f8;
-  font-size: 10px;
 }
 .badges b {
   margin-left: 3px;
@@ -155,15 +144,12 @@
   padding: 5px 9px;
   border: 1px solid #9d69ff;
   border-radius: 7px;
-  font-size: 10px;
 }
 .keywords span {
   color: #6d2afa;
-  font-size: 11px;
 }
 .author {
   margin: 18px 0 0;
-  font-size: 10px;
 }
 .author strong {
   color: #6823ef;
@@ -175,7 +161,6 @@
   gap: 10px;
   border: 1px solid #9d69ff;
   box-shadow: none;
-  font-size: 11px;
 }
 .authorAvatar {
   display: grid;
@@ -213,9 +198,6 @@
   }
   .sideColumn {
     grid-row: 2;
-  }
-  .hero h1 {
-    font-size: 15px;
   }
   .imageWrap {
     width: 72px;

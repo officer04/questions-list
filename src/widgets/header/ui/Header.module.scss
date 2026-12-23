@@ -18,7 +18,6 @@
   gap: 7px;
   color: #17151b;
   text-decoration: none;
-  font-size: 17px;
   font-weight: 750;
   letter-spacing: -0.45px;
   white-space: nowrap;
@@ -48,7 +47,6 @@
 .mainNav a,
 .loginLink {
   color: #211e26;
-  font-size: 12px;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -68,7 +66,6 @@
   border-radius: 8px;
   color: #fff;
   background: #5f16f5;
-  font-size: 12px;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -94,7 +91,6 @@
 .dropdown a {
   padding: 10px 12px;
   text-decoration: none;
-  font-size: 14px;
   border-radius: 6px;
 }
 .dropdown a:hover {
@@ -130,7 +126,6 @@
     flex-wrap: nowrap;
   }
   .brand {
-    font-size: 24px;
     gap: 8px;
   }
   .brandMark {
@@ -164,7 +159,6 @@
   }
   .preparation summary {
     gap: 8px;
-    font-size: 14px;
     white-space: nowrap;
   }
   .preparation[open] .chevron {

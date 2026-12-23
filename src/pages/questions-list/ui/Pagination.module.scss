@@ -1,0 +1,34 @@
+.pagination {
+  margin: 16px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.pageNumber,
+.pageArrow {
+  width: 17px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  display: inline-grid;
+  place-items: center;
+  color: #48434e;
+  background: transparent;
+}
+.pageNumber.isCurrent {
+  color: #fff;
+  background: #671fff;
+}
+.pageArrow {
+  width: 21px;
+  height: 21px;
+  border: 1px solid #7934ff;
+  border-radius: 50%;
+  color: #641cff;
+  line-height: 1;
+}
+.paginationGap {
+  color: #817c87;
+}

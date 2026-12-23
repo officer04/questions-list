@@ -1,0 +1,133 @@
+.filterPanel {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 7px rgba(25, 18, 40, 0.07);
+}
+.filterPanel {
+  padding: 12px;
+}
+.searchField {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #e9e7ec;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.searchField svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: #aaa6b0;
+}
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #292630;
+  background: transparent;
+}
+.searchField input::placeholder {
+  color: #aaa7af;
+}
+.filterSection {
+  margin-top: 14px;
+}
+.filterSection h3 {
+  margin: 0 0 6px;
+  color: #4d4952;
+  font-weight: 400;
+}
+.filterOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.filterChip {
+  min-height: 23px;
+  padding: 3px 8px;
+  border: 1px solid #d8d5dd;
+  border-radius: 7px;
+  background: #fff;
+  color: #3b3740;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.filterChip.isSelected {
+  border-color: #7327ff;
+  color: #4f10d7;
+}
+.showMore {
+  padding: 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: #6c20f7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.skillChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.figmaGlyph {
+  width: 12px;
+  height: 15px;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+}
+.figmaGlyph i {
+  width: 6px;
+  height: 5px;
+  background: #f24e1e;
+  border-radius: 4px 0 0 4px;
+}
+.figmaGlyph i:nth-child(2) {
+  background: #ff7262;
+  border-radius: 0 4px 4px 0;
+}
+.figmaGlyph i:nth-child(3) {
+  background: #a259ff;
+}
+.figmaGlyph i:nth-child(4) {
+  background: #1abcfe;
+  border-radius: 0 4px 4px 0;
+}
+.figmaGlyph i:nth-child(5) {
+  background: #0acf83;
+  border-radius: 4px 0 4px 4px;
+}
+.skillGlyph {
+  width: 13px;
+  height: 13px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #a7a3ad;
+  color: #68636e;
+  line-height: 1;
+}
+.compactChip {
+  min-width: 35px;
+  padding-inline: 6px;
+}
+.ratingChip {
+  min-width: 23px;
+  padding-inline: 0;
+}
+@media (min-width: 1500px) {
+  .filterPanel {
+    padding: 15px;
+  }
+}
+@media (max-width: 720px) {
+  .filterPanel {
+    grid-row: 1;
+  }
+  .filterSection {
+    margin-top: 12px;
+  }
+}

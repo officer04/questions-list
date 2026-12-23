@@ -1,0 +1,143 @@
+.questionCard {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(25, 18, 40, 0.09);
+}
+.questionToggle {
+  width: 100%;
+  min-height: 39px;
+  border: 0;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  text-align: left;
+}
+.questionDot {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #6826ff;
+}
+.questionTitle {
+  flex: 1;
+  line-height: 1.35;
+}
+.chevron {
+  width: 14px;
+  height: 14px;
+  color: #681fff;
+  flex: 0 0 auto;
+}
+.questionContent {
+  padding: 0 12px 12px;
+}
+.questionMeta {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 27px;
+  margin-bottom: 7px;
+}
+.metaLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #f6f6f7;
+  color: #3c3942;
+  line-height: 1;
+}
+.metaLabel b {
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: #fff;
+  background: #6c1eff;
+  font-weight: 600;
+}
+.moreButton {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #8c8992;
+  line-height: 1;
+}
+.codeWindow {
+  height: 177px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #13243d;
+  border-radius: 8px;
+  color: #d2e1eb;
+  background: #001426;
+}
+.windowDots {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+}
+.windowDots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.windowDots i:nth-child(2) {
+  background: #ffbd2e;
+}
+.windowDots i:nth-child(3) {
+  background: #28c840;
+}
+.codeWindow pre {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  padding: 20px 13px 10px;
+  white-space: pre-wrap;
+}
+.codeWindow code {
+  color: #c8d5e0;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  line-height: 1.45;
+}
+.answerText {
+  margin: 12px 0 0;
+  color: #36333b;
+  line-height: 1.45;
+}
+@media (max-width: 720px) {
+  .codeWindow {
+    height: 160px;
+  }
+}
+
+.questionTitle {
+  text-decoration: none;
+  color: inherit;
+}
+
+.expand {
+  border: 0;
+  background: transparent;
+  color: #671fff;
+  padding: 8px;
+  cursor: pointer;
+}
+.code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: #001426;
+  color: #d2e1eb;
+  border-radius: 8px;
+}
+.answerText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
