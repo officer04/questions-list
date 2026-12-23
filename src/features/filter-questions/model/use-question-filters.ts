@@ -45,6 +45,32 @@ export function useQuestionFilters() {
     })
   }
   return {
+    toggleSkill(id: number) {
+      const values = skills.map(Number)
+      update(
+        'skills',
+        (values.includes(id) ? values.filter((value) => value !== id) : [...values, id]).join(','),
+      )
+    },
+    toggleRate(value: number) {
+      update(
+        'rate',
+        (rate.includes(value) ? rate.filter((item) => item !== value) : [...rate, value]).join(','),
+      )
+    },
+    selectSpecialization(id: number) {
+      update('specializationId', specializationId === id ? '' : String(id))
+    },
+    toggleComplexity(values: number[]) {
+      const selected = values.every((value) => complexity.includes(value))
+      update(
+        'complexity',
+        (selected
+          ? complexity.filter((value) => !values.includes(value))
+          : [...new Set([...complexity, ...values])]
+        ).join(','),
+      )
+    },
     page,
     title,
     skills,

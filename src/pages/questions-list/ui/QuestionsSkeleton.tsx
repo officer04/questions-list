@@ -1,6 +1,6 @@
 import { Skeleton } from '../../../shared/ui/skeleton'
 import pageStyles from './QuestionsListPage.module.scss'
-import filterStyles from './FilterPanel.module.scss'
+import { QuestionFiltersPanelSkeleton } from '../../../widgets/question-filters-panel'
 import styles from './QuestionsSkeleton.module.scss'
 export function QuestionListSkeleton() {
   return (
@@ -21,22 +21,6 @@ export function QuestionListSkeleton() {
     </div>
   )
 }
-export function FilterOptionsSkeleton() {
-  return (
-    <div role="status" aria-label="Загрузка фильтров" className={styles.groups}>
-      {[1, 2].map((id) => (
-        <div key={id} className={styles.group}>
-          <Skeleton width={90} height={10} />
-          <div className={styles.chips}>
-            {[80, 110, 90, 65, 60, 100].map((width, index) => (
-              <Skeleton key={index} width={width} height={42} />
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
 export function QuestionsPageSkeleton() {
   return (
     <div className={pageStyles.questionsPage} aria-busy="true">
@@ -47,18 +31,7 @@ export function QuestionsPageSkeleton() {
           </div>
           <QuestionListSkeleton />
         </section>
-        <aside className={filterStyles.filterPanel} aria-label="Загрузка панели фильтров">
-          <Skeleton height={48} />
-          <FilterOptionsSkeleton />
-          <div className={styles.group}>
-            <Skeleton width={100} height={10} />
-            <Skeleton width="80%" height={42} />
-          </div>
-          <div className={styles.group}>
-            <Skeleton width={50} height={10} />
-            <Skeleton width="65%" height={42} />
-          </div>
-        </aside>
+        <QuestionFiltersPanelSkeleton />
       </main>
     </div>
   )

@@ -1,6 +1,6 @@
 import { QuestionCard, useGetPublicQuestionsQuery } from '../../../entities/question'
-import { useQuestionFilters } from '../model/use-question-filters'
-import { FilterPanel } from './FilterPanel'
+import { useQuestionFilters } from '../../../features/filter-questions'
+import { QuestionFiltersPanel } from '../../../widgets/question-filters-panel'
 import { Pagination } from '../../../shared/ui/pagination'
 import { QuestionListSkeleton } from './QuestionsSkeleton'
 import styles from './QuestionsListPage.module.scss'
@@ -59,7 +59,7 @@ export default function QuestionsListPage() {
             </>
           )}
         </section>
-        <FilterPanel filters={filters} />
+        <QuestionFiltersPanel filters={filters} />
       </main>
     </div>
   )

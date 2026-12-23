@@ -14,6 +14,6 @@ export interface OptionGroupProps {
   onSelect: (id: number) => void
 }
 
-export interface FilterPanelProps {
+export interface QuestionFiltersProps {
   filters: QuestionFilters
 }
