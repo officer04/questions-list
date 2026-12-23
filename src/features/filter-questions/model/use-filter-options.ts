@@ -3,14 +3,14 @@ import { useGetSkillsQuery } from '../../../entities/skill'
 import type { FilterOptionsParams } from './types'
 
 export function useFilterOptions(params: FilterOptionsParams) {
-  const specializations = useGetSpecializationsQuery(params)
-  const skills = useGetSkillsQuery(params)
+  const specializations = useGetSpecializationsQuery({
+    page: params.specializationsPage,
+    limit: params.limit,
+  })
+  const skills = useGetSkillsQuery({ page: params.skillsPage, limit: params.limit })
 
   return {
     specializations,
     skills,
-    isLoading: specializations.isLoading || skills.isLoading,
-    isError: specializations.isError || skills.isError,
-    isSuccess: specializations.isSuccess && skills.isSuccess,
   }
 }

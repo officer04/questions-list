@@ -50,6 +50,11 @@
   color: #6925ee;
   font-weight: 700;
 }
+.skeletonHeading {
+  width: 230px;
+  min-width: 0;
+  flex: 1;
+}
 .imageWrap img {
   width: 100%;
   height: 100%;

@@ -1,9 +1,10 @@
 import { Skeleton } from '../../../shared/ui/skeleton'
 import styles from './FilterOptionsSkeleton.module.scss'
-export function FilterOptionsSkeleton() {
+import type { FilterOptionsSkeletonProps } from './types'
+export function FilterOptionsSkeleton({ groups = 2 }: FilterOptionsSkeletonProps) {
   return (
     <div role="status" aria-label="Загрузка фильтров" className={styles.groups}>
-      {[1, 2].map((id) => (
+      {Array.from({ length: groups }, (_, id) => (
         <div key={id} className={styles.group}>
           <Skeleton width={90} height={10} />
           <div className={styles.chips}>

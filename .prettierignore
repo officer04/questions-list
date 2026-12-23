@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-ssr/
+package-lock.json
+.agents/
+AGENTS.md
+public/
+src/assets/

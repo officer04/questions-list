@@ -6,7 +6,7 @@ import { QuestionListSkeleton } from './QuestionsSkeleton'
 import styles from './QuestionsListPage.module.scss'
 import { Button } from '../../../shared/ui/button'
 export default function QuestionsListPage() {
-  const filters = useQuestionFilters()
+  const filters = useQuestionFilters(10)
   const { currentData, isFetching, isError } = useGetPublicQuestionsQuery(filters.query)
   const totalPages = currentData ? Math.max(1, Math.ceil(currentData.total / currentData.limit)) : 1
   return (

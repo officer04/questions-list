@@ -1,19 +1,17 @@
 import { Button } from '../../../shared/ui/button'
 import { useState } from 'react'
 import { skipToken } from '@reduxjs/toolkit/query'
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import {
-  toPlainText,
-  useGetPublicQuestionByIdQuery,
-  useGetPublicQuestionsQuery,
-} from '../../../entities/question'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { useQuestionFilters } from '../../../features/filter-questions'
+import { useQuestionNavigation } from '../model/use-question-navigation'
+import { toPlainText, useGetPublicQuestionByIdQuery } from '../../../entities/question'
 import { QuestionDetailSkeleton } from './QuestionDetailSkeleton'
 import styles from './QuestionDetailPage.module.scss'
 
 function QuestionDetailPage() {
   const { questionId } = useParams()
   const location = useLocation()
-  const [searchParams] = useSearchParams()
+  const filters = useQuestionFilters(10)
   const [answerExpanded, setAnswerExpanded] = useState(false)
   const id = Number(questionId)
   const validId = Number.isSafeInteger(id) && id > 0
@@ -23,12 +21,8 @@ function QuestionDetailPage() {
     isError,
     error,
   } = useGetPublicQuestionByIdQuery(validId ? id : skipToken)
-  const pageValue = Number(searchParams.get('page'))
-  const page = Number.isSafeInteger(pageValue) && pageValue > 0 ? pageValue : 1
-  const { currentData: list } = useGetPublicQuestionsQuery({ page, limit: 10 }, { skip: !validId })
-  const index = list?.data.findIndex((item) => item.id === id) ?? -1
-  const previousId = index > 0 ? list?.data[index - 1]?.id : undefined
-  const nextId = index >= 0 ? list?.data[index + 1]?.id : undefined
+  const { previousId, nextId, canLoadPrevious, canLoadNext, goToPage, isNavigating } =
+    useQuestionNavigation({ id, validId, query: filters.query, search: location.search })
   const listUrl = '/questions' + location.search
   const answer = question ? toPlainText(question.longAnswer || question.shortAnswer || '') : ''
 
@@ -85,11 +79,19 @@ function QuestionDetailPage() {
           <nav className={`${styles.card} ${styles.adjacent}`} aria-label="Соседние вопросы">
             {previousId ? (
               <Link to={'/questions/' + previousId + location.search}>‹ &nbsp;Предыдущий</Link>
+            ) : canLoadPrevious ? (
+              <Button variant="ghost" disabled={isNavigating} onClick={() => goToPage(-1)}>
+                ‹ Предыдущий
+              </Button>
             ) : (
               <span aria-disabled="true">‹ &nbsp;Предыдущий</span>
             )}
             {nextId ? (
               <Link to={'/questions/' + nextId + location.search}>Следующий &nbsp;›</Link>
+            ) : canLoadNext ? (
+              <Button variant="ghost" disabled={isNavigating} onClick={() => goToPage(1)}>
+                Следующий ›
+              </Button>
             ) : (
               <span aria-disabled="true">Следующий &nbsp;›</span>
             )}

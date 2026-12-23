@@ -9,6 +9,10 @@ export interface FilterSectionProps {
 }
 
 export interface OptionGroupProps {
+  page: number
+  totalPages: number
+  onPageChange: (page: number) => void
+  label: string
   options: { id: number; title: string }[]
   selected: number[]
   onSelect: (id: number) => void
@@ -16,4 +20,8 @@ export interface OptionGroupProps {
 
 export interface QuestionFiltersProps {
   filters: QuestionFilters
+}
+
+export interface FilterOptionsSkeletonProps {
+  groups?: number
 }

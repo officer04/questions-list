@@ -11,4 +11,8 @@ const questionsApi = baseApi.injectEndpoints({
     }),
   }),
 })
-export const { useGetPublicQuestionsQuery, useGetPublicQuestionByIdQuery } = questionsApi
+export const {
+  useGetPublicQuestionsQuery,
+  useLazyGetPublicQuestionsQuery,
+  useGetPublicQuestionByIdQuery,
+} = questionsApi

@@ -9,10 +9,10 @@ export function QuestionDetailSkeleton() {
         <div className={styles.mainColumn}>
           <section className={`${styles.card} ${styles.hero}`}>
             <Skeleton width={88} height={88} />
-            <div>
-              <Skeleton width={230} height={22} />
+            <div className={styles.skeletonHeading}>
+              <Skeleton width="100%" height={22} />
               <br />
-              <Skeleton width={180} height={12} />
+              <Skeleton width="80%" height={12} />
             </div>
           </section>
           <section className={`${styles.card} ${styles.adjacent}`}>

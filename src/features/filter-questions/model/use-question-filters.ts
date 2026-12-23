@@ -14,7 +14,7 @@ export function numericList(value: string | null, max = Number.MAX_SAFE_INTEGER)
     ),
   ]
 }
-export function useQuestionFilters() {
+export function useQuestionFilters(limit: number) {
   const [params, setParams] = useSearchParams()
   const page = positiveInteger(params.get('page'), 1)
   const title = params.get('title') ?? ''
@@ -81,7 +81,7 @@ export function useQuestionFilters() {
     reset,
     query: {
       page,
-      limit: 10,
+      limit,
       title: title || undefined,
       skills: skills.length ? skills : undefined,
       complexity: complexity.length ? complexity : undefined,

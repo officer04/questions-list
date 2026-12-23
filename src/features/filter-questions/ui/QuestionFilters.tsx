@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { QuestionFiltersProps } from './types'
 import { FilterSection } from './FilterSection'
 import { OptionGroup } from './OptionGroup'
@@ -7,33 +8,52 @@ import { useFilterOptions } from '../model/use-filter-options'
 import styles from './QuestionFilters.module.scss'
 import { FilterOptionsSkeleton } from './FilterOptionsSkeleton'
 export function QuestionFilters({ filters }: QuestionFiltersProps) {
-  const { specializations, skills, isLoading, isError, isSuccess } = useFilterOptions({
-    page: 1,
+  const [skillsPage, setSkillsPage] = useState(1)
+  const [specializationsPage, setSpecializationsPage] = useState(1)
+  const { specializations, skills } = useFilterOptions({
+    skillsPage,
+    specializationsPage,
     limit: 100,
   })
   return (
     <div>
-      <SearchField key={filters.title} title={filters.title} update={filters.update} />
-      {isLoading && <FilterOptionsSkeleton />}
-      {isError && <p>Не удалось загрузить фильтры.</p>}
-      {isSuccess && (
-        <>
-          <FilterSection title="Специализация">
-            <OptionGroup
-              options={specializations.currentData?.data ?? []}
-              selected={filters.specializationId ? [filters.specializationId] : []}
-              onSelect={filters.selectSpecialization}
-            />
-          </FilterSection>
-          <FilterSection title="Навыки">
-            <OptionGroup
-              options={skills.currentData?.data ?? []}
-              selected={filters.skills.map(Number)}
-              onSelect={(id) => filters.toggleSkill(id)}
-            />
-          </FilterSection>
-        </>
-      )}
+      <SearchField title={filters.title} update={filters.update} />
+      <FilterSection title="Специализация">
+        {specializations.isFetching && !specializations.currentData && (
+          <FilterOptionsSkeleton groups={1} />
+        )}
+        {specializations.isError && <p>Не удалось загрузить специализации.</p>}
+        {specializations.currentData && (
+          <OptionGroup
+            options={specializations.currentData.data}
+            selected={filters.specializationId ? [filters.specializationId] : []}
+            onSelect={filters.selectSpecialization}
+            page={specializationsPage}
+            totalPages={Math.ceil(
+              specializations.currentData.total / specializations.currentData.limit,
+            )}
+            onPageChange={setSpecializationsPage}
+            label="Страницы специализаций"
+          />
+        )}
+        {specializations.currentData?.total === 0 && <p>Специализации не найдены.</p>}
+      </FilterSection>
+      <FilterSection title="Навыки">
+        {skills.isFetching && !skills.currentData && <FilterOptionsSkeleton groups={1} />}
+        {skills.isError && <p>Не удалось загрузить навыки.</p>}
+        {skills.currentData && (
+          <OptionGroup
+            options={skills.currentData.data}
+            selected={filters.skills.map(Number)}
+            onSelect={filters.toggleSkill}
+            page={skillsPage}
+            totalPages={Math.ceil(skills.currentData.total / skills.currentData.limit)}
+            onPageChange={setSkillsPage}
+            label="Страницы навыков"
+          />
+        )}
+        {skills.currentData?.total === 0 && <p>Навыки не найдены.</p>}
+      </FilterSection>
       <FilterSection title="Уровень сложности">
         {[
           [1, 2, 3],

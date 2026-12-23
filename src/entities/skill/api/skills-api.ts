@@ -6,7 +6,7 @@ const skillsApi = baseApi.injectEndpoints({
     getSkills: builder.query<SkillsResponse, SkillsParams | void>({
       query: (params) => ({
         url: '/skills',
-        params: { page: 1, limit: 10, ...params },
+        params: params ?? {},
       }),
     }),
   }),
