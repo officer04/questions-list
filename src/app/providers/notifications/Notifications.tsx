@@ -1,10 +1,11 @@
 import { Warning } from '../../../shared/ui/warning'
 import { useAppDispatch, useAppSelector } from '../hooks'
 import { dismissWarning } from './notifications-slice'
+import { selectNotifications } from './selectors'
 import styles from './Notifications.module.scss'
 
 export function Notifications() {
-  const notifications = useAppSelector((state) => state.notifications)
+  const notifications = useAppSelector(selectNotifications)
   const dispatch = useAppDispatch()
 
   return (
