@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import { useGetSpecializationsQuery } from '../../../entities/specialization'
 import { useGetSkillsQuery } from '../../../entities/skill'
 import type { QuestionFilters } from '../model/use-question-filters'
+import { Button } from '../../../shared/ui/button'
+import { Input } from '../../../shared/ui/input'
 import styles from './FilterPanel.module.scss'
 import { FilterOptionsSkeleton } from './QuestionsSkeleton'
 function SearchField({ title, update }: Pick<QuestionFilters, 'title' | 'update'>) {
@@ -13,15 +15,13 @@ function SearchField({ title, update }: Pick<QuestionFilters, 'title' | 'update'
     return () => clearTimeout(timer)
   }, [draft, title, update])
   return (
-    <label className={styles.searchField}>
-      <input
-        type="search"
-        placeholder="Введите запрос..."
-        aria-label="Поиск по вопросам"
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-      />
-    </label>
+    <Input
+      type="search"
+      placeholder="Введите запрос..."
+      aria-label="Поиск по вопросам"
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+    />
   )
 }
 function FilterSection({ title, children }: { title: string; children: ReactNode }) {
@@ -45,7 +45,7 @@ function OptionGroup({
   return (
     <>
       {(expanded ? options : options.slice(0, 6)).map((option) => (
-        <button
+        <Button
           key={option.id}
           type="button"
           className={
@@ -55,12 +55,12 @@ function OptionGroup({
           onClick={() => onSelect(option.id)}
         >
           {option.title}
-        </button>
+        </Button>
       ))}
       {options.length > 6 && (
-        <button className={styles.showMore} type="button" onClick={() => setExpanded(!expanded)}>
+        <Button className={styles.showMore} variant="ghost" onClick={() => setExpanded(!expanded)}>
           {expanded ? 'Свернуть' : 'Посмотреть все'}
-        </button>
+        </Button>
       )}
     </>
   )
@@ -80,7 +80,7 @@ export function FilterPanel({ filters }: { filters: QuestionFilters }) {
       {(specializations.isError || skills.isError) && (
         <p role="alert">
           Не удалось загрузить фильтры.{' '}
-          <button
+          <Button
             type="button"
             onClick={() => {
               if (specializations.isError) specializations.refetch()
@@ -88,7 +88,7 @@ export function FilterPanel({ filters }: { filters: QuestionFilters }) {
             }}
           >
             Повторить
-          </button>
+          </Button>
         </p>
       )}
       {specializations.isSuccess && skills.isSuccess && (
@@ -123,7 +123,7 @@ export function FilterPanel({ filters }: { filters: QuestionFilters }) {
         ].map((values) => {
           const selected = values.every((v) => filters.complexity.includes(v))
           return (
-            <button
+            <Button
               key={values[0]}
               type="button"
               aria-pressed={selected}
@@ -139,13 +139,13 @@ export function FilterPanel({ filters }: { filters: QuestionFilters }) {
               }
             >
               {values[0]}–{values.at(-1)}
-            </button>
+            </Button>
           )
         })}
       </FilterSection>
       <FilterSection title="Рейтинг">
         {[1, 2, 3, 4, 5].map((value) => (
-          <button
+          <Button
             key={value}
             type="button"
             aria-pressed={filters.rate.includes(value)}
@@ -155,12 +155,12 @@ export function FilterPanel({ filters }: { filters: QuestionFilters }) {
             onClick={() => toggle('rate', filters.rate, value)}
           >
             {value}
-          </button>
+          </Button>
         ))}
       </FilterSection>
-      <button className={styles.showMore} type="button" onClick={filters.reset}>
+      <Button className={styles.showMore} variant="ghost" onClick={filters.reset}>
         Сбросить фильтры
-      </button>
+      </Button>
     </aside>
   )
 }

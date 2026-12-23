@@ -4,6 +4,7 @@ import { FilterPanel } from './FilterPanel'
 import { Pagination } from './Pagination'
 import { QuestionListSkeleton } from './QuestionsSkeleton'
 import styles from './QuestionsListPage.module.scss'
+import { Button } from '../../../shared/ui/button'
 export default function QuestionsListPage() {
   const filters = useQuestionFilters()
   const { currentData, isFetching, isError, refetch } = useGetPublicQuestionsQuery(filters.query)
@@ -20,7 +21,7 @@ export default function QuestionsListPage() {
           {isError ? (
             <div role="alert">
               <p>Не удалось загрузить вопросы. Попробуйте ещё раз.</p>
-              <button onClick={() => refetch()}>Повторить</button>
+              <Button onClick={() => refetch()}>Повторить</Button>
             </div>
           ) : !currentData ? (
             <QuestionListSkeleton />
@@ -33,14 +34,14 @@ export default function QuestionsListPage() {
               {filters.page > totalPages ? (
                 <div>
                   <p>Такой страницы больше нет.</p>
-                  <button onClick={() => filters.update('page', String(totalPages), true)}>
+                  <Button onClick={() => filters.update('page', String(totalPages), true)}>
                     Перейти на последнюю страницу
-                  </button>
+                  </Button>
                 </div>
               ) : currentData.data.length === 0 ? (
                 <div>
                   <p>По вашему запросу ничего не найдено.</p>
-                  <button onClick={filters.reset}>Сбросить фильтры</button>
+                  <Button onClick={filters.reset}>Сбросить фильтры</Button>
                 </div>
               ) : (
                 <div className={styles.questionList}>

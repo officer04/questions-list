@@ -5,38 +5,6 @@
   border-radius: 24px;
   box-shadow: 0 4px 10px rgb(106 99 118 / 10%);
 }
-.searchField {
-  height: 48px;
-  padding: 0 16px;
-  border: 1px solid #e8e8e8;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.searchField svg {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
-  color: #aaa6b0;
-}
-.searchField input {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  color: #292630;
-  background: transparent;
-  font-size: 14px;
-}
-.searchField input::placeholder {
-  color: #aaa7af;
-}
-.searchField:focus-within {
-  border-color: #7327ff;
-  outline: 2px solid rgb(115 39 255 / 15%);
-}
 .filterSection {
   margin-top: 24px;
 }
@@ -72,6 +40,7 @@
   color: #4f10d7;
 }
 .showMore {
+  min-height: 0;
   padding: 4px 0 0;
   border: 0;
   background: transparent;
@@ -82,11 +51,7 @@
   text-underline-offset: 2px;
   cursor: pointer;
 }
-.filterChip:focus-visible,
-.showMore:focus-visible {
-  outline: 2px solid #7327ff;
-  outline-offset: 2px;
-}
+
 .skillChip {
   display: inline-flex;
   align-items: center;

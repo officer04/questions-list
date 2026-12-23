@@ -1,3 +1,4 @@
+import { Button } from '../../../shared/ui/button'
 import { useState } from 'react'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
@@ -56,9 +57,9 @@ function QuestionDetailPage() {
               : 'Проверьте соединение и попробуйте ещё раз.'}
           </p>
           {!notFound && (
-            <button type="button" onClick={() => refetch()}>
+            <Button type="button" onClick={() => refetch()}>
               Повторить
-            </button>
+            </Button>
           )}
           <Link to={listUrl}>К списку вопросов</Link>
         </div>
@@ -120,14 +121,15 @@ function QuestionDetailPage() {
               <p>Развёрнутый ответ пока не добавлен.</p>
             )}
             {answer.length > 500 && (
-              <button
+              <Button
+                variant="ghost"
                 className={styles.expand}
                 type="button"
                 aria-expanded={answerExpanded}
                 onClick={() => setAnswerExpanded(!answerExpanded)}
               >
                 {answerExpanded ? 'Свернуть' : 'Развернуть'} {answerExpanded ? '⌃' : '⌄'}
-              </button>
+              </Button>
             )}
           </section>
         </div>

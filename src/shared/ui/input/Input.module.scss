@@ -1,0 +1,27 @@
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 24px;
+  color: #191919;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+}
+.input:focus-visible {
+  border-color: #7327ff;
+  outline: 2px solid rgb(115 39 255 / 15%);
+  outline-offset: 2px;
+}
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.input[aria-invalid='true'] {
+  border-color: #c62828;
+}
+.input::placeholder {
+  color: #aaa7af;
+}
