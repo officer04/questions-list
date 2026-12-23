@@ -1,7 +1,7 @@
 import { QuestionCard, useGetPublicQuestionsQuery } from '../../../entities/question'
 import { useQuestionFilters } from '../model/use-question-filters'
 import { FilterPanel } from './FilterPanel'
-import { Pagination } from './Pagination'
+import { Pagination } from '../../../shared/ui/pagination'
 import { QuestionListSkeleton } from './QuestionsSkeleton'
 import styles from './QuestionsListPage.module.scss'
 import { Button } from '../../../shared/ui/button'
@@ -51,6 +51,7 @@ export default function QuestionsListPage() {
                 </div>
               )}
               <Pagination
+                aria-label="Страницы списка вопросов"
                 page={Math.min(filters.page, totalPages)}
                 totalPages={totalPages}
                 onChange={(page) => filters.update('page', String(page))}

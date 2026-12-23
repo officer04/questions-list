@@ -1,20 +1,25 @@
 import styles from './Pagination.module.scss'
-import { Button } from '../../../shared/ui/button'
+import { Button } from '../button'
+
+export type PaginationProps = {
+  page: number
+  totalPages: number
+  onChange: (page: number) => void
+  'aria-label'?: string
+}
+
 export function Pagination({
   page,
   totalPages,
   onChange,
-}: {
-  page: number
-  totalPages: number
-  onChange: (page: number) => void
-}) {
+  'aria-label': ariaLabel = 'Пагинация',
+}: PaginationProps) {
   if (totalPages <= 1) return null
   const pages = [...new Set([1, ...Array.from({ length: 5 }, (_, i) => page - 2 + i), totalPages])]
     .filter((p) => p > 0 && p <= totalPages)
     .sort((a, b) => a - b)
   return (
-    <nav className={styles.pagination} aria-label="Страницы списка вопросов">
+    <nav className={styles.pagination} aria-label={ariaLabel}>
       <Button
         variant="ghost"
         className={styles.pageArrow}
