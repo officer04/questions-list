@@ -1,5 +1,5 @@
 .pagination {
-  margin: 16px 0 0;
+  margin: 40px 0 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -7,8 +7,8 @@
 }
 .pageNumber,
 .pageArrow {
-  width: 17px;
-  height: 19px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: 3px;
@@ -16,18 +16,31 @@
   place-items: center;
   color: #48434e;
   background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
 }
 .pageNumber.isCurrent {
   color: #fff;
   background: #671fff;
 }
 .pageArrow {
-  width: 21px;
-  height: 21px;
+  width: 28px;
+  height: 28px;
   border: 1px solid #7934ff;
   border-radius: 50%;
   color: #641cff;
-  line-height: 1;
+  font-size: 20px;
+}
+.pageArrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pageNumber:focus-visible,
+.pageArrow:focus-visible {
+  outline: 2px solid #7327ff;
+  outline-offset: 2px;
 }
 .paginationGap {
   color: #817c87;

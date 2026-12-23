@@ -1,19 +1,18 @@
 .filterPanel {
+  min-width: 0;
+  padding: 24px;
   background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 2px 7px rgba(25, 18, 40, 0.07);
-}
-.filterPanel {
-  padding: 12px;
+  border-radius: 24px;
+  box-shadow: 0 4px 10px rgb(106 99 118 / 10%);
 }
 .searchField {
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid #e9e7ec;
-  border-radius: 18px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 24px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .searchField svg {
   width: 14px;
@@ -29,32 +28,44 @@
   outline: 0;
   color: #292630;
   background: transparent;
+  font-size: 14px;
 }
 .searchField input::placeholder {
   color: #aaa7af;
 }
+.searchField:focus-within {
+  border-color: #7327ff;
+  outline: 2px solid rgb(115 39 255 / 15%);
+}
 .filterSection {
-  margin-top: 14px;
+  margin-top: 24px;
 }
 .filterSection h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: #4d4952;
+  font-size: 14px;
   font-weight: 400;
+  line-height: 1.2;
 }
 .filterOptions {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
 }
 .filterChip {
-  min-height: 23px;
-  padding: 3px 8px;
-  border: 1px solid #d8d5dd;
-  border-radius: 7px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #bababa;
+  border-radius: 12px;
   background: #fff;
-  color: #3b3740;
-  line-height: 1.1;
-  white-space: nowrap;
+  color: #191919;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 .filterChip.isSelected {
   border-color: #7327ff;
@@ -65,8 +76,16 @@
   border: 0;
   background: transparent;
   color: #6c20f7;
+  font-size: 14px;
+  line-height: 1.2;
   text-decoration: underline;
   text-underline-offset: 2px;
+  cursor: pointer;
+}
+.filterChip:focus-visible,
+.showMore:focus-visible {
+  outline: 2px solid #7327ff;
+  outline-offset: 2px;
 }
 .skillChip {
   display: inline-flex;
@@ -118,16 +137,17 @@
   min-width: 23px;
   padding-inline: 0;
 }
-@media (min-width: 1500px) {
+@media (max-width: 1000px) {
   .filterPanel {
-    padding: 15px;
+    grid-row: 1;
   }
 }
 @media (max-width: 720px) {
   .filterPanel {
-    grid-row: 1;
+    padding: 20px 16px;
   }
-  .filterSection {
-    margin-top: 12px;
+  .filterChip {
+    min-height: 38px;
+    padding-inline: 10px;
   }
 }

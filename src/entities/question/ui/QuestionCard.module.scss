@@ -1,30 +1,37 @@
 .questionCard {
+  min-width: 0;
   overflow: hidden;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 2px 7px rgba(25, 18, 40, 0.09);
+  box-shadow: 0 4px 10px rgb(106 99 118 / 10%);
 }
 .questionToggle {
   width: 100%;
-  min-height: 39px;
+  min-height: 56px;
   border: 0;
-  padding: 7px 12px;
+  padding: 16px 24px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: transparent;
   text-align: left;
 }
 .questionDot {
-  width: 5px;
-  height: 5px;
-  flex: 0 0 5px;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
   border-radius: 50%;
   background: #6826ff;
 }
 .questionTitle {
+  min-width: 0;
   flex: 1;
-  line-height: 1.35;
+  color: #191919;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .chevron {
   width: 14px;
@@ -33,24 +40,25 @@
   flex: 0 0 auto;
 }
 .questionContent {
-  padding: 0 12px 12px;
+  padding: 0 24px 24px;
 }
 .questionMeta {
   display: flex;
   align-items: center;
-  gap: 22px;
-  height: 27px;
-  margin-bottom: 7px;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
 }
 .metaLabel {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 6px;
+  padding: 4px 8px;
   border-radius: 5px;
   background: #f6f6f7;
   color: #3c3942;
-  line-height: 1;
+  font-size: 14px;
+  line-height: 1.2;
 }
 .metaLabel b {
   padding: 2px 4px;
@@ -107,8 +115,9 @@
   line-height: 1.45;
 }
 .answerText {
-  margin: 12px 0 0;
+  margin: 24px 0 0;
   color: #36333b;
+  font-size: 16px;
   line-height: 1.45;
 }
 @media (max-width: 720px) {
@@ -117,27 +126,53 @@
   }
 }
 
-.questionTitle {
-  text-decoration: none;
-  color: inherit;
-}
-
 .expand {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   border: 0;
   background: transparent;
   color: #671fff;
-  padding: 8px;
+  padding: 0;
   cursor: pointer;
 }
 .code {
+  max-width: 100%;
+  margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  padding: 14px;
+  overflow: auto;
+  padding: 24px;
   background: #001426;
   color: #d2e1eb;
   border-radius: 8px;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.45;
 }
 .answerText {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.questionTitle:hover {
+  color: #671fff;
+}
+.questionTitle:focus-visible,
+.expand:focus-visible {
+  outline: 2px solid #7327ff;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .questionToggle {
+    padding-inline: 16px;
+  }
+  .questionContent {
+    padding: 0 16px 20px;
+  }
+  .questionTitle {
+    font-size: 18px;
+  }
+  .code {
+    padding: 16px;
+  }
 }
