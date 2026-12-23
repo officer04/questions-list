@@ -1,0 +1,171 @@
+.siteFooter {
+  margin-top: 0;
+  padding: 30px 24px 0;
+  border-radius: 18px 18px 0 0;
+  color: #fff;
+  background: #19003f;
+}
+
+.footerInner {
+  width: min(100%, 1136px);
+  margin: 0 auto;
+}
+
+.footerIntro {
+  padding-bottom: 28px;
+}
+
+.footerBrand {
+  display: inline-block;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.footerTagline {
+  margin: 25px 0 0;
+  color: #f3effb;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.footerDescription {
+  margin: 15px 0 0;
+  color: #8d7da5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footerBottom {
+  min-height: 62px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  color: #9688aa;
+  font-size: 12px;
+}
+
+.copyright {
+  white-space: nowrap;
+}
+
+.copyright a {
+  margin-left: 8px;
+  color: #b5a9c6;
+  text-decoration: none;
+}
+
+.socialText {
+  margin: 0;
+  text-align: right;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.socials a {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: #18003c;
+  background: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .siteFooter {
+    margin: 0 12px;
+    padding: 30px 30px 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .footerBrand {
+    font-size: 30px;
+  }
+
+  .footerTagline {
+    margin-top: 30px;
+    font-size: 18px;
+  }
+
+  .footerDescription {
+    font-size: 13px;
+  }
+
+  .footerBottom {
+    min-height: 66px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .siteFooter {
+    margin: 0;
+    padding: 28px 18px 16px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .footerIntro {
+    padding-bottom: 20px;
+  }
+
+  .footerBrand {
+    font-size: 27px;
+  }
+
+  .footerTagline {
+    margin-top: 30px;
+    font-size: 15px;
+  }
+
+  .footerDescription {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+  .footerBottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'copyright icons'
+      'text text';
+    gap: 12px 8px;
+    padding-top: 18px;
+    font-size: 12px;
+  }
+
+  .copyright {
+    grid-area: copyright;
+    white-space: normal;
+  }
+
+  .copyright a {
+    margin-left: 5px;
+  }
+
+  .socialText {
+    grid-area: text;
+    text-align: left;
+  }
+
+  .socials {
+    grid-area: icons;
+    gap: 4px;
+  }
+
+  .socials a {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+}
