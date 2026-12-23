@@ -7,7 +7,7 @@ import { useFilterOptions } from '../model/use-filter-options'
 import styles from './QuestionFilters.module.scss'
 import { FilterOptionsSkeleton } from './FilterOptionsSkeleton'
 export function QuestionFilters({ filters }: QuestionFiltersProps) {
-  const { specializations, skills, isLoading, isError, isSuccess, retry } = useFilterOptions({
+  const { specializations, skills, isLoading, isError, isSuccess } = useFilterOptions({
     page: 1,
     limit: 100,
   })
@@ -15,14 +15,7 @@ export function QuestionFilters({ filters }: QuestionFiltersProps) {
     <div>
       <SearchField key={filters.title} title={filters.title} update={filters.update} />
       {isLoading && <FilterOptionsSkeleton />}
-      {isError && (
-        <p role="alert">
-          Не удалось загрузить фильтры.{' '}
-          <Button type="button" onClick={retry}>
-            Повторить
-          </Button>
-        </p>
-      )}
+      {isError && <p>Не удалось загрузить фильтры.</p>}
       {isSuccess && (
         <>
           <FilterSection title="Специализация">

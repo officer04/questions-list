@@ -22,7 +22,6 @@ function QuestionDetailPage() {
     isLoading,
     isError,
     error,
-    refetch,
   } = useGetPublicQuestionByIdQuery(validId ? id : skipToken)
   const pageValue = Number(searchParams.get('page'))
   const page = Number.isSafeInteger(pageValue) && pageValue > 0 ? pageValue : 1
@@ -54,13 +53,8 @@ function QuestionDetailPage() {
           <p>
             {notFound
               ? 'Возможно, он был удалён или недоступен.'
-              : 'Проверьте соединение и попробуйте ещё раз.'}
+              : 'Данные вопроса временно недоступны.'}
           </p>
-          {!notFound && (
-            <Button type="button" onClick={() => refetch()}>
-              Повторить
-            </Button>
-          )}
           <Link to={listUrl}>К списку вопросов</Link>
         </div>
       </main>

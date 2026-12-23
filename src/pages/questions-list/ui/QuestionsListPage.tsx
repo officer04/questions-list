@@ -7,7 +7,7 @@ import styles from './QuestionsListPage.module.scss'
 import { Button } from '../../../shared/ui/button'
 export default function QuestionsListPage() {
   const filters = useQuestionFilters()
-  const { currentData, isFetching, isError, refetch } = useGetPublicQuestionsQuery(filters.query)
+  const { currentData, isFetching, isError } = useGetPublicQuestionsQuery(filters.query)
   const totalPages = currentData ? Math.max(1, Math.ceil(currentData.total / currentData.limit)) : 1
   return (
     <div className={styles.questionsPage}>
@@ -20,8 +20,7 @@ export default function QuestionsListPage() {
           <h1 id="questions-heading">Вопросы для собеседования</h1>
           {isError ? (
             <div role="alert">
-              <p>Не удалось загрузить вопросы. Попробуйте ещё раз.</p>
-              <Button onClick={() => refetch()}>Повторить</Button>
+              <p>Не удалось загрузить вопросы.</p>
             </div>
           ) : !currentData ? (
             <QuestionListSkeleton />
