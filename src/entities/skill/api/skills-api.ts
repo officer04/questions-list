@@ -1,27 +1,13 @@
-import { baseApi, isPaginatedOptionsResponse } from '../../../shared/api'
-import type { ApiOption } from '../../../shared/api'
+import { baseApi } from '../../../shared/api'
+import type { SkillsParams, SkillsResponse } from './types'
 
 const skillsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getSkills: builder.query<ApiOption[], void>({
-      async queryFn(_arg, _api, _extraOptions, baseQuery) {
-        const options: ApiOption[] = []
-        let page = 1
-
-        while (true) {
-          const result = await baseQuery({ url: '/skills', params: { page, limit: 100 } })
-          if (result.error) return { error: result.error }
-          if (!isPaginatedOptionsResponse(result.data)) {
-            return { error: { status: 'CUSTOM_ERROR', error: 'Invalid skills response' } }
-          }
-
-          options.push(...result.data.data)
-          if (options.length >= result.data.total || result.data.data.length === 0) break
-          page += 1
-        }
-
-        return { data: options }
-      },
+    getSkills: builder.query<SkillsResponse, SkillsParams | void>({
+      query: (params) => ({
+        url: '/skills',
+        params: { page: 1, limit: 10, ...params },
+      }),
     }),
   }),
 })

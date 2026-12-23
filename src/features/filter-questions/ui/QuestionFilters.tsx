@@ -31,7 +31,7 @@ export function QuestionFilters({ filters }: QuestionFiltersProps) {
           </FilterSection>
           <FilterSection title="Навыки">
             <OptionGroup
-              options={skills.currentData ?? []}
+              options={skills.currentData?.data ?? []}
               selected={filters.skills.map(Number)}
               onSelect={(id) => filters.toggleSkill(id)}
             />

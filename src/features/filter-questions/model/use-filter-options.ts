@@ -3,7 +3,7 @@ import { useGetSkillsQuery } from '../../../entities/skill'
 
 export function useFilterOptions() {
   const specializations = useGetSpecializationsQuery()
-  const skills = useGetSkillsQuery()
+  const skills = useGetSkillsQuery({ page: 1, limit: 10 })
 
   function retry() {
     if (specializations.isError) specializations.refetch()
