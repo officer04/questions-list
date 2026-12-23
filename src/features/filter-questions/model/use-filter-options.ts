@@ -1,9 +1,10 @@
 import { useGetSpecializationsQuery } from '../../../entities/specialization'
 import { useGetSkillsQuery } from '../../../entities/skill'
+import type { FilterOptionsParams } from './types'
 
-export function useFilterOptions() {
-  const specializations = useGetSpecializationsQuery()
-  const skills = useGetSkillsQuery({ page: 1, limit: 10 })
+export function useFilterOptions(params: FilterOptionsParams) {
+  const specializations = useGetSpecializationsQuery(params)
+  const skills = useGetSkillsQuery(params)
 
   function retry() {
     if (specializations.isError) specializations.refetch()

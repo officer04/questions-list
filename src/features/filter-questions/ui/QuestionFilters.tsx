@@ -7,7 +7,10 @@ import { useFilterOptions } from '../model/use-filter-options'
 import styles from './QuestionFilters.module.scss'
 import { FilterOptionsSkeleton } from './FilterOptionsSkeleton'
 export function QuestionFilters({ filters }: QuestionFiltersProps) {
-  const { specializations, skills, isLoading, isError, isSuccess, retry } = useFilterOptions()
+  const { specializations, skills, isLoading, isError, isSuccess, retry } = useFilterOptions({
+    page: 1,
+    limit: 100,
+  })
   return (
     <div>
       <SearchField key={filters.title} title={filters.title} update={filters.update} />
@@ -24,7 +27,7 @@ export function QuestionFilters({ filters }: QuestionFiltersProps) {
         <>
           <FilterSection title="Специализация">
             <OptionGroup
-              options={specializations.currentData ?? []}
+              options={specializations.currentData?.data ?? []}
               selected={filters.specializationId ? [filters.specializationId] : []}
               onSelect={filters.selectSpecialization}
             />
