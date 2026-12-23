@@ -19,8 +19,8 @@ function Footer() {
           <div className={styles.copyright}>
             © 2024 YeaHub <a href="#documents">Документы</a>
           </div>
+          <p className={styles.socialText}>Ищите нас и в других соцсетях @yeahub_it</p>
           <div className={styles.socials}>
-            <span>Ищите нас и в других соцсетях @yeahub_it</span>
             <a href="#figma" aria-label="Figma">
               ✣
             </a>
