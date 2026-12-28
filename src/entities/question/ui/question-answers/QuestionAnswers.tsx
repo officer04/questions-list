@@ -1,6 +1,5 @@
 import { useId, useState } from 'react'
 import { Button } from '../../../../shared/ui/button'
-import { Skeleton } from '../../../../shared/ui/skeleton'
 import { toPlainText } from '../../lib/toPlainText'
 import type { QuestionAnswersProps } from './types'
 import surfaceStyles from '../QuestionSurface.module.scss'
@@ -42,24 +41,6 @@ export function QuestionAnswers({ question }: QuestionAnswersProps) {
           </Button>
         )}
       </section>
-    </>
-  )
-}
-
-export function QuestionAnswersSkeleton() {
-  return (
-    <>
-      {[120, 150].map((width) => (
-        <section className={`${surfaceStyles.card} ${styles.answer}`} key={width}>
-          <Skeleton width={width} height={17} />
-          <br />
-          <Skeleton height={12} />
-          <br />
-          <Skeleton width="90%" height={12} />
-          <br />
-          <Skeleton width="80%" height={12} />
-        </section>
-      ))}
     </>
   )
 }
