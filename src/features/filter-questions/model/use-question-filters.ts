@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 export function positiveInteger(value: string | null, fallback: number) {
   const n = Number(value)
@@ -24,18 +25,21 @@ export function useQuestionFilters(limit: number) {
   const specializationId = params.has('specializationId')
     ? positiveInteger(params.get('specializationId'), 0) || undefined
     : undefined
-  function update(key: string, value: string, replace = false) {
-    setParams(
-      (previous) => {
-        const next = new URLSearchParams(previous)
-        if (value) next.set(key, value)
-        else next.delete(key)
-        if (key !== 'page') next.delete('page')
-        return next
-      },
-      { replace },
-    )
-  }
+  const update = useCallback(
+    (key: string, value: string, replace = false) => {
+      setParams(
+        (previous) => {
+          const next = new URLSearchParams(previous)
+          if (value) next.set(key, value)
+          else next.delete(key)
+          if (key !== 'page') next.delete('page')
+          return next
+        },
+        { replace },
+      )
+    },
+    [setParams],
+  )
   function reset() {
     setParams((previous) => {
       const next = new URLSearchParams(previous)
